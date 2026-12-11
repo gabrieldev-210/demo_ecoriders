@@ -144,7 +144,12 @@ Ahorro/año           = ahorro/mes × 12
 | Comparador | Abre con 2 modelos, muestra tabla y limita a 3. |
 | Ficha de producto | Abre y cierra correctamente. |
 | Test Ride | 4 errores al enviar vacío; confirmación simulada con datos válidos. |
-| Calculadora | Resultado por defecto y actualización a 0. |
+| Calculadora | Rangos validados, estado neutro con campos vacíos o inválidos y formato `RD$` consistente. |
+| Selector de modelo | Opción inicial “Selecciona un modelo”; selección manual y precarga desde ficha reflejadas en la confirmación. |
+| Flotantes / Test Ride | En móvil se ocultan al entrar en la sección para no tapar el formulario. |
+| Transición Cómo funciona → Nosotros | Padding reducido, pasos uniformes y ancla con 16 px de separación bajo el header. |
+| Contacto → footer | Mapa estirado a la altura del bloque de contacto; sin hueco entre `main` y footer. |
+| WhatsApp del comparador | Mensaje con “Ecoriders” y estado de disponibilidad de cada modelo. |
 | Newsletter | Error con correo inválido; confirmación simulada con datos válidos. |
 | Menú móvil | Abre, actualiza `aria-expanded`, cierra con Esc. |
 | Teclado | Primer Tab enfoca “Saltar al contenido” con foco visible. |
@@ -153,8 +158,27 @@ Ahorro/año           = ahorro/mes × 12
 | Movimiento reducido | Los 47 elementos con animación quedan visibles y el pin del mapa no se anima. |
 | Dependencias | 0 librerías externas; fuentes locales; 0 peticiones externas al cargar. |
 | Consola | Sin errores. |
-| Axe (WCAG 2.0/2.1 A y AA) | 0 violaciones. |
+| Axe (WCAG 2.0/2.1 A y AA) | 0 violaciones a 360, 390 y 1280 px. |
 | Lighthouse | No ejecutado; no se disponía de una corrida fiable en el entorno. |
+
+### 7.1 Estado de la revisión visual
+
+| # | Fix | Cambio aplicado | Estado |
+| --- | --- | --- | --- |
+| 1 | Calculadora de ahorro | Rangos `min`/`max`/`step`, validación de positivos, debounce de 200 ms, estado neutro (“—”) y `Intl.NumberFormat('es-DO')`. | **Completado** |
+| 2 | Selector de modelo | Opción inicial “Selecciona un modelo”, selección persistente y flotantes ocultos en la sección de Test Ride en móvil. | **Completado** |
+| 3 | Cómo funciona → Nosotros | `padding-bottom` de 64 px, `padding-top` de 72 px en desktop; pasos de 200 px y transición móvil de 40 + 48 px. | **Completado** |
+| 4 | Contacto → footer | `padding-bottom` de 51.2 px en desktop y 32 px en móvil; mapa con altura igual al bloque de contacto; gap `main` → footer de 0. | **Completado** |
+| 5 | WhatsApp del comparador | Mensaje con “Ecoriders” y resumen de estado: disponible, agotada, ficha por confirmar y precio por confirmar. | **Completado** |
+
+**Evidencia de la última corrida:**
+- Calculadora por defecto: `RD$ 27,216.00` al año y `RD$ 2,268.00` al mes.
+- Rendimiento inválido (1 km/galón): resultado “—” y campo marcado; campo vacío: “—” sin marcar error.
+- Valores extremos válidos (300 km/galón, 0.5 kWh/100 km, RD$ 0.10/kWh): `RD$ 10,794.60`, sin cifras infinitas.
+- Comparador (KZ-2000, KZ 3000, X-Man): mensaje con “Ecoriders” y estados de cada modelo.
+- Ancla `#nosotros`: 16 px de separación bajo el header.
+- Sin desbordes horizontales ni errores de consola a 360, 390 y 1280 px.
+- Axe: 0 violaciones WCAG 2.0/2.1 A y AA.
 
 ---
 

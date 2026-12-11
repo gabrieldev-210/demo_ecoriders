@@ -192,6 +192,10 @@
     .section { padding: clamp(56px, 8vw, 96px) 0; }
     .section--gray { background: var(--eco-gray-50); }
     .section--tight { padding: clamp(40px, 6vw, 64px) 0; }
+    /* Transiciones verticales ajustadas para evitar saltos entre secciones. */
+    #como-funciona { padding-bottom: clamp(40px, 5vw, 64px); }
+    #nosotros { padding-top: clamp(48px, 6vw, 72px); }
+    #contacto { padding-bottom: clamp(32px, 4vw, 52px); }
     .section-head { max-width: 720px; margin-bottom: clamp(28px, 4vw, 44px); }
     .section-head p { margin: 12px 0 0; color: var(--eco-gray-700); }
     .overline {
@@ -967,7 +971,16 @@
       box-shadow: 0 0 0 3px rgba(1, 142, 50, 0.15);
     }
     .field input[type="number"] { font-variant-numeric: tabular-nums; }
+    .field.is-invalid input {
+      border-color: var(--eco-error);
+      background: #fffafa;
+    }
+    .field.is-invalid input:focus {
+      border-color: var(--eco-error);
+      box-shadow: 0 0 0 3px rgba(207, 46, 46, 0.16);
+    }
     .field-hint { color: var(--eco-gray-700); font-family: var(--font-ui); font-size: 11px; line-height: 1.45; }
+    .field-optional { color: var(--eco-gray-700); font-weight: 400; }
     .calc-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
     .text-button {
       display: inline-flex;
@@ -1005,6 +1018,8 @@
     .calc-result__label { margin: 0; color: rgba(255, 255, 255, 0.72); font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
     .calc-result__big { margin: 6px 0 2px; color: var(--eco-white); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
     .calc-result__sub { margin: 0; color: rgba(255, 255, 255, 0.78); font-family: var(--font-ui); font-size: 13px; }
+    .calc-result.is-neutral .calc-result__big { color: rgba(255, 255, 255, 0.72); }
+    .calc-result.is-neutral .calc-bar { opacity: 0.35; }
     .calc-bars { display: grid; gap: 10px; margin-top: 18px; }
     .calc-bar-row { display: grid; gap: 5px; }
     .calc-bar-label { display: flex; justify-content: space-between; gap: 10px; color: rgba(255, 255, 255, 0.78); font-family: var(--font-ui); font-size: 11.5px; }
@@ -1123,10 +1138,13 @@
     .service-card .service-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; padding-top: 12px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; text-decoration: none; }
     .service-note { margin: 18px 0 0; color: var(--eco-gray-700); font-family: var(--font-ui); font-size: 12px; }
 
-    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
     .step-card {
       position: relative;
-      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 200px;
+      padding: 26px 22px;
       border: 1px solid var(--eco-gray-200);
       border-radius: var(--radius-lg);
       background: var(--eco-white);
@@ -1235,7 +1253,7 @@
       display: grid;
       grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
       gap: clamp(28px, 5vw, 56px);
-      align-items: start;
+      align-items: stretch;
     }
     .contact-list { display: grid; gap: 12px; margin-top: 22px; }
     .contact-item {
@@ -1279,6 +1297,8 @@
     }
     .social-link:hover { background: var(--eco-gray-100); color: var(--eco-deep-alt); }
     .map-card {
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
       border: 1px solid var(--eco-gray-200);
       border-radius: var(--radius-xl);
@@ -1287,6 +1307,7 @@
     }
     .map-visual {
       position: relative;
+      flex: 1 1 auto;
       min-height: 300px;
       background-color: #eaf3ea;
       background-image:
@@ -1435,10 +1456,18 @@
       background: var(--eco-whatsapp);
       color: var(--eco-white);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-      transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+      transition: transform var(--duration-fast) var(--ease-out),
+                  background-color var(--duration-fast) var(--ease-out),
+                  opacity var(--duration-fast) var(--ease-out);
     }
     .wa-float:hover { background: #1fb959; color: var(--eco-white); transform: translateY(-2px) scale(1.03); }
     .wa-float svg { width: 27px; height: 27px; }
+    body.no-scroll .wa-float,
+    body.no-scroll .to-top {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
     .to-top {
       position: fixed;
       right: 26px; bottom: 88px;
@@ -1453,7 +1482,9 @@
       background: var(--eco-white);
       color: var(--eco-deep-alt);
       box-shadow: var(--shadow-sm);
-      transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+      transition: background-color var(--duration-fast) var(--ease-out),
+                  transform var(--duration-fast) var(--ease-out),
+                  opacity var(--duration-fast) var(--ease-out);
     }
     .to-top:hover { background: var(--eco-gray-100); transform: translateY(-2px); }
     .toast {
@@ -1644,6 +1675,7 @@
       .compare-tray__actions .btn { flex: 1; }
       .service-grid, .quote-grid, .blog-grid, .about-facts { grid-template-columns: 1fr; }
       .steps-grid { grid-template-columns: 1fr; }
+      .step-card { min-height: 0; padding: 22px 20px; }
       .calc-form, .form-grid { grid-template-columns: 1fr; }
       .form-grid .field--full { grid-column: auto; }
       .calc-actions { flex-direction: column-reverse; align-items: stretch; }
@@ -1655,6 +1687,14 @@
       .footer-bottom { flex-direction: column; }
       .to-top { right: 26px; bottom: 88px; }
       .toast { bottom: 88px; }
+      /* En móvil, los flotantes se ocultan mientras el formulario está en pantalla. */
+      body.hide-floats .wa-float,
+      body.hide-floats .to-top {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(8px);
+      }
       .modal { width: calc(100% - 20px); max-height: 92vh; }
     }
     @media (max-width: 420px) {
@@ -1869,25 +1909,28 @@
           <form class="calc-form" id="calcForm" novalidate>
             <div class="field">
               <label for="kmMes">Kilómetros al mes</label>
-              <input id="kmMes" name="kmMes" type="number" inputmode="numeric" min="0" step="10" value="900">
+              <input id="kmMes" name="kmMes" type="number" inputmode="numeric" min="1" max="20000" step="10" value="900" aria-describedby="hintKmMes">
+              <span class="field-hint" id="hintKmMes">Entre 1 y 20,000 km al mes.</span>
             </div>
             <div class="field">
               <label for="precioGalon">Precio del galón (RD$)</label>
-              <input id="precioGalon" name="precioGalon" type="number" inputmode="decimal" min="0" step="0.01" value="300">
+              <input id="precioGalon" name="precioGalon" type="number" inputmode="decimal" min="1" max="2000" step="0.01" value="300" aria-describedby="hintPrecioGalon">
+              <span class="field-hint" id="hintPrecioGalon">Entre RD$ 1 y RD$ 2,000.</span>
             </div>
             <div class="field">
               <label for="kmGalon">Rendimiento de la moto de gasolina</label>
-              <input id="kmGalon" name="kmGalon" type="number" inputmode="numeric" min="1" step="1" value="100">
-              <span class="field-hint">Kilómetros por galón.</span>
+              <input id="kmGalon" name="kmGalon" type="number" inputmode="numeric" min="10" max="300" step="1" value="100" aria-describedby="hintKmGalon">
+              <span class="field-hint" id="hintKmGalon">Entre 10 y 300 km por galón.</span>
             </div>
             <div class="field">
               <label for="consumoKwh">Consumo eléctrico</label>
-              <input id="consumoKwh" name="consumoKwh" type="number" inputmode="decimal" min="0" step="0.1" value="4">
-              <span class="field-hint">kWh por cada 100 km.</span>
+              <input id="consumoKwh" name="consumoKwh" type="number" inputmode="decimal" min="0.5" max="30" step="0.1" value="4" aria-describedby="hintConsumoKwh">
+              <span class="field-hint" id="hintConsumoKwh">Entre 0.5 y 30 kWh/100 km.</span>
             </div>
             <div class="field field--full">
               <label for="precioKwh">Costo del kWh (RD$)</label>
-              <input id="precioKwh" name="precioKwh" type="number" inputmode="decimal" min="0" step="0.01" value="12">
+              <input id="precioKwh" name="precioKwh" type="number" inputmode="decimal" min="0.1" max="100" step="0.01" value="12" aria-describedby="hintPrecioKwh">
+              <span class="field-hint" id="hintPrecioKwh">Entre RD$ 0.10 y RD$ 100.</span>
             </div>
           </form>
 
@@ -1964,10 +2007,11 @@
                 <span class="field-error" id="errorTelefono"></span>
               </div>
               <div class="field" id="fieldModelo">
-                <label for="modelo">Modelo de interés</label>
-                <select id="modelo" name="modelo">
-                  <option value="">Aún no lo sé</option>
+                <label for="modelo">Modelo de interés <span class="field-optional">(opcional)</span></label>
+                <select id="modelo" name="modelo" aria-describedby="modeloHint">
+                  <option value="">Selecciona un modelo</option>
                 </select>
+                <span class="field-hint" id="modeloHint">Si no estás seguro, te ayudamos a elegir.</span>
                 <span class="field-error" id="errorModelo"></span>
               </div>
               <div class="field" id="fieldFecha">
@@ -2706,10 +2750,11 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[char]));
 
-    const money = (value) => "RD$ " + Number(value).toLocaleString("es-DO", {
+    const moneyFormatter = new Intl.NumberFormat("es-DO", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
+    const money = (value) => "RD$ " + moneyFormatter.format(Number(value) || 0);
 
     const priceText = (product) => product.precio == null ? "Consultar precio" : money(product.precio);
     const valueOr = (value) => value == null || value === "" ? "Consultar" : value;
@@ -2722,6 +2767,13 @@
         : `Hola, me interesa la ${product.nombre}. ¿Me pueden confirmar precio y disponibilidad?`;
       return whatsappLink(message);
     };
+
+    const comparisonSummary = (selected) => selected.map((product) => {
+      const details = [product.stock === "agotado" ? "agotada" : "disponible"];
+      if (product.porConfirmar) details.push("ficha por confirmar");
+      if (product.precio == null) details.push("precio por confirmar");
+      return `${product.nombre} (${details.join(", ")})`;
+    }).join("; ");
 
     const typeLabel = (product) => {
       const labels = { Moto: "Moto eléctrica", Pasola: "Pasola eléctrica", Bicicleta: "Bicicleta eléctrica", Patineta: "Patineta eléctrica" };
@@ -2999,6 +3051,9 @@
         ["Stock", (product) => product.stock === "agotado" ? "Agotada" : "Disponible"],
         ["Ficha", (product) => product.porConfirmar ? "Por confirmar" : "Datos del sitio actual"]
       ];
+      const compareMessage = "Hola, vengo desde la demo de Ecoriders. Quiero cotizar y comparar estos modelos: "
+        + comparisonSummary(selected)
+        + ". ¿Me ayudan a confirmar precios y disponibilidad?";
       $("#compareDialogBody").innerHTML = `
         <div class="compare-table-wrap">
           <table class="compare-table">
@@ -3024,7 +3079,7 @@
         </div>
         <p class="catalog-note" style="margin-top:16px;">Los valores “Consultar” corresponden a datos en conflicto o no publicados. No se muestran estimaciones.</p>
         <div class="product-detail__actions">
-          <a class="btn btn-sm btn-whatsapp" href="${whatsappLink("Hola, quiero cotizar y comparar estos modelos: " + selected.map((product) => product.nombre).join(", ") + ".")}" target="_blank" rel="noopener">Cotizar estos modelos</a>
+          <a class="btn btn-sm btn-whatsapp" href="${whatsappLink(compareMessage)}" target="_blank" rel="noopener">Cotizar estos modelos</a>
           <button class="btn btn-sm btn-outline-green" type="button" data-close-dialog>Volver al catálogo</button>
         </div>`;
       openDialog($("#compareDialog"), trigger);
@@ -3105,33 +3160,71 @@
        ========================================================================== */
     const calcFields = ["kmMes", "precioGalon", "kmGalon", "consumoKwh", "precioKwh"];
     const calcDefaults = { kmMes: 900, precioGalon: 300, kmGalon: 100, consumoKwh: 4, precioKwh: 12 };
+    const calcRanges = {
+      kmMes: { min: 1, max: 20000 },
+      precioGalon: { min: 1, max: 2000 },
+      kmGalon: { min: 10, max: 300 },
+      consumoKwh: { min: 0.5, max: 30 },
+      precioKwh: { min: 0.1, max: 100 }
+    };
+    const calcResult = $(".calc-result");
+    let calcTimer = null;
 
     function readCalc() {
       const values = {};
       calcFields.forEach((id) => {
         const input = document.getElementById(id);
-        values[id] = input ? parseFloat(input.value) : NaN;
+        values[id] = input && input.value.trim() !== "" ? Number(input.value) : NaN;
       });
       return values;
     }
 
+    function isCalcValueValid(id, value) {
+      const range = calcRanges[id];
+      return Boolean(range) && Number.isFinite(value) && value >= range.min && value <= range.max;
+    }
+
+    function updateCalcFieldState(id, value) {
+      const input = document.getElementById(id);
+      if (!input) return;
+      const isEmpty = input.value.trim() === "";
+      const invalid = !isEmpty && !isCalcValueValid(id, value);
+      input.setAttribute("aria-invalid", String(invalid));
+      input.closest(".field")?.classList.toggle("is-invalid", invalid);
+    }
+
+    function setCalcNeutral(message = "Completa los valores dentro del rango para calcular.") {
+      calcResult?.classList.add("is-neutral");
+      $("#calcAnnual").textContent = "—";
+      $("#calcMonthly").textContent = message;
+      $("#gasValue").textContent = "—";
+      $("#electricValue").textContent = "—";
+      $("#gasBar").style.width = "0%";
+      $("#electricBar").style.width = "0%";
+    }
+
     function updateCalc() {
-      const { kmMes, precioGalon, kmGalon, consumoKwh, precioKwh } = readCalc();
-      const valid = [kmMes, precioGalon, kmGalon, consumoKwh, precioKwh].every((value) => Number.isFinite(value)) && kmGalon > 0 && kmMes >= 0;
+      const values = readCalc();
+      let valid = true;
+
+      calcFields.forEach((id) => {
+        updateCalcFieldState(id, values[id]);
+        if (!isCalcValueValid(id, values[id])) valid = false;
+      });
+
       if (!valid) {
-        $("#calcAnnual").textContent = "—";
-        $("#calcMonthly").textContent = "Completa los valores para calcular.";
-        $("#gasValue").textContent = "—";
-        $("#electricValue").textContent = "—";
-        $("#gasBar").style.width = "0%";
-        $("#electricBar").style.width = "0%";
+        setCalcNeutral();
         return;
       }
+
+      calcResult?.classList.remove("is-neutral");
+      const { kmMes, precioGalon, kmGalon, consumoKwh, precioKwh } = values;
       const gasMonth = (kmMes / kmGalon) * precioGalon;
       const electricMonth = (kmMes / 100) * consumoKwh * precioKwh;
       const savingsMonth = gasMonth - electricMonth;
       const savingsYear = savingsMonth * 12;
       const max = Math.max(gasMonth, electricMonth, 1);
+
       $("#calcAnnual").textContent = savingsYear >= 0 ? money(savingsYear) : "Sin ahorro";
       $("#calcMonthly").textContent = savingsMonth >= 0
         ? `Al mes: ${money(savingsMonth)} menos que una moto de gasolina`
@@ -3142,12 +3235,21 @@
       $("#electricBar").style.width = `${Math.max(4, (electricMonth / max) * 100)}%`;
     }
 
+    function scheduleCalc() {
+      window.clearTimeout(calcTimer);
+      calcTimer = window.setTimeout(updateCalc, 200);
+    }
+
     calcFields.forEach((id) => {
       const input = document.getElementById(id);
-      if (input) input.addEventListener("input", updateCalc);
+      if (!input) return;
+      input.addEventListener("input", scheduleCalc);
+      input.addEventListener("change", updateCalc);
+      input.addEventListener("blur", updateCalc);
     });
 
     $("#calcReset").addEventListener("click", () => {
+      window.clearTimeout(calcTimer);
       calcFields.forEach((id) => {
         const input = document.getElementById(id);
         if (input) input.value = calcDefaults[id];
@@ -3170,6 +3272,9 @@
       const options = PRODUCTOS.map((product) => `<option value="${esc(product.id)}">${esc(product.nombre)}</option>`).join("");
       modelSelect.insertAdjacentHTML("beforeend", options);
     }
+
+    // La selección se conserva tal cual; solo limpiamos un posible error residual.
+    modelSelect.addEventListener("change", () => clearFieldError("fieldModelo", "errorModelo"));
 
     function todayISO() {
       const now = new Date();
@@ -3440,6 +3545,29 @@
     toTop.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
+
+    // En móvil, ocultamos los flotantes mientras el formulario de Test Ride está
+    // en pantalla para que no tapen el selector de modelo ni otros campos.
+    const rideSection = document.getElementById("test-ride");
+    const mobileFloatsQuery = window.matchMedia("(max-width: 760px)");
+
+    function updateFloatVisibility() {
+      if (!rideSection) return;
+      const rect = rideSection.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight && rect.bottom > 0;
+      document.body.classList.toggle("hide-floats", mobileFloatsQuery.matches && inView);
+    }
+
+    if (rideSection && "IntersectionObserver" in window) {
+      const floatObserver = new IntersectionObserver(updateFloatVisibility, {
+        threshold: [0, 0.1, 0.2, 0.5]
+      });
+      floatObserver.observe(rideSection);
+    } else {
+      window.addEventListener("scroll", updateFloatVisibility, { passive: true });
+    }
+    window.addEventListener("resize", updateFloatVisibility, { passive: true });
+    updateFloatVisibility();
 
     let revealObserver = null;
     if (!reduceMotion && "IntersectionObserver" in window) {

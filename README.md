@@ -3,6 +3,9 @@
 **Web en vivo:** https://gabrieldev-210.github.io/demo_ecoriders/
 **Repositorio:** https://github.com/gabrieldev-210/demo_ecoriders
 
+**Estado:** revisión visual completada (5 fixes aplicados). El detalle y la
+evidencia están en `SUPUESTOS.md`, secciones 7 y 7.1.
+
 Concepto funcional de rediseño para **ecoriders.com.do**. Es una demo estática,
 sin backend, pensada para presentarse en celular y escritorio.
 
@@ -133,7 +136,7 @@ Para verificar la demo:
 7. Recorre la página con Tab; el foco debe ser siempre visible.
 8. Revisa la consola del navegador: no debe haber errores.
 
-Resultados de la última verificación: ver `SUPUESTOS.md` (sección 7).
+Resultados de la última verificación: ver `SUPUESTOS.md` (secciones 7 y 7.1).
 
 ---
 
