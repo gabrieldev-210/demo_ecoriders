@@ -122,8 +122,9 @@ Ahorro/año           = ahorro/mes × 12
 - **Ficha de producto:** modal con datos, nota de confirmación, CTA de WhatsApp y
   Test Ride.
 - **Test Ride:** formulario con validación inline, fecha mínima de hoy y
-  confirmación simulada. No envía datos. Al elegir un modelo desde una ficha, se
-  precarga en el formulario.
+  apertura de WhatsApp con el mensaje prellenado. No hay backend: el usuario
+  revisa el mensaje y pulsa Enviar en WhatsApp. Al elegir un modelo desde una
+  ficha, se precarga en el formulario.
 - **Newsletter:** validación de correo y consentimiento; confirmación simulada.
 - **Menú móvil:** panel a pantalla completa con foco atrapado, cierre con Esc y
   retorno de foco.
@@ -143,7 +144,7 @@ Ahorro/año           = ahorro/mes × 12
 | Orden por precio | Menor: SG03; mayor: Busca Moro. |
 | Comparador | Abre con 2 modelos, muestra tabla y limita a 3. |
 | Ficha de producto | Abre y cierra correctamente. |
-| Test Ride | 4 errores al enviar vacío; confirmación simulada con datos válidos. |
+| Test Ride | 4 errores al enviar vacío; con datos válidos abre WhatsApp con nombre, teléfono, modelo, fecha y sucursal. |
 | Calculadora | Rangos validados, estado neutro con campos vacíos o inválidos y formato `RD$` consistente. |
 | Selector de modelo | Opción inicial “Selecciona un modelo”; selección manual y precarga desde ficha reflejadas en la confirmación. |
 | Flotantes / Test Ride | En móvil se ocultan al entrar en la sección para no tapar el formulario. |
@@ -179,6 +180,17 @@ Ahorro/año           = ahorro/mes × 12
 - Ancla `#nosotros`: 16 px de separación bajo el header.
 - Sin desbordes horizontales ni errores de consola a 360, 390 y 1280 px.
 - Axe: 0 violaciones WCAG 2.0/2.1 A y AA.
+
+### 7.2 Envío de Test Ride a WhatsApp
+
+| Aspecto | Implementación | Estado |
+| --- | --- | --- |
+| Validación | Se mantienen las validaciones de nombre, teléfono, fecha y consentimiento antes de abrir WhatsApp. | **Completado** |
+| Mensaje | Se abre `wa.me/18097926650` con nombre, teléfono, modelo, fecha y sucursal, codificado con `encodeURIComponent`. | **Completado** |
+| Confirmación | Se muestra “Solicitud lista para WhatsApp” y un botón para reabrir el mensaje si el navegador bloquea la ventana. | **Completado** |
+| Alcance | No hay backend ni envío automático: el usuario revisa y pulsa Enviar dentro de WhatsApp. | **Documentado** |
+
+**Verificación:** envío vacío → 4 errores y 0 aperturas; envío válido → URL de WhatsApp con los datos de la solicitud; botón de respaldo → segunda apertura; reset → formulario limpio y modelo vacío.
 
 ---
 

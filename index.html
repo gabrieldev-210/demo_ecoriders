@@ -1106,7 +1106,8 @@
     }
     .form-success h3 { margin-bottom: 6px; }
     .form-success p { color: var(--eco-gray-700); font-family: var(--font-ui); font-size: 13px; }
-    .form-success .btn { margin-top: 8px; }
+    .form-success__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .form-success__actions .btn { margin-top: 0; }
 
     /* ==========================================================================
        11. Servicios, pasos, nosotros
@@ -1994,7 +1995,7 @@
         <div class="ride-form-card reveal" style="--reveal-delay:100ms">
           <div id="rideFormWrap">
             <h3>Solicita tu Test Ride</h3>
-            <p class="form-intro">Completa tus datos y te contactamos para coordinar. En esta demo no se envía información real.</p>
+            <p class="form-intro">Completa tus datos y abre WhatsApp con tu solicitud. Revisa el mensaje y pulsa Enviar.</p>
             <form class="form-grid" id="rideForm" novalidate>
               <div class="field field--full" id="fieldNombre">
                 <label for="nombre">Nombre completo</label>
@@ -2035,17 +2036,26 @@
                 <span class="field-error" id="errorConsent"></span>
               </div>
               <div class="field field--full">
-                <button class="btn btn-primary btn-block" type="submit" id="rideSubmit">Solicitar Test Ride</button>
+                <button class="btn btn-primary btn-block" type="submit" id="rideSubmit">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.5 5.9L.1 24l6.4-1.7c1.7.9 3.6 1.4 5.6 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.6-8.3zM12.2 21.7h-.1c-1.7 0-3.4-.5-4.9-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2C2.3 6.4 6.7 2 12.1 2c2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.4-4.4 9.8-9.8 9.8z"/></svg>
+                  Solicitar Test Ride por WhatsApp
+                </button>
               </div>
             </form>
-            <p class="form-note">Demostración: el formulario valida y muestra una confirmación simulada. No se envía ningún dato. Horarios y requisitos: por confirmar con Ecoriders.</p>
+            <p class="form-note">Demo: no se envía a un backend. Al continuar se abre WhatsApp con tu solicitud prellenada; revisa el mensaje y pulsa Enviar. Horarios y requisitos: por confirmar con Ecoriders.</p>
           </div>
 
           <div class="form-success" id="rideSuccess" hidden aria-live="polite">
             <span class="success-icon"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-            <h3>¡Solicitud simulada!</h3>
-            <p id="rideSuccessText">Recibimos tus datos de ejemplo. En la versión final, aquí se confirmaría la cita y se enviaría un correo o mensaje.</p>
-            <button class="btn btn-outline-green" type="button" id="rideAgain">Hacer otra solicitud</button>
+            <h3>¡Solicitud lista para WhatsApp!</h3>
+            <p id="rideSuccessText">Abrimos WhatsApp con tus datos. Revisa el mensaje y pulsa Enviar para completar la solicitud.</p>
+            <div class="form-success__actions">
+              <button class="btn btn-whatsapp" type="button" id="rideWhatsApp">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.5 5.9L.1 24l6.4-1.7c1.7.9 3.6 1.4 5.6 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.6-8.3zM12.2 21.7h-.1c-1.7 0-3.4-.5-4.9-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2C2.3 6.4 6.7 2 12.1 2c2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.4-4.4 9.8-9.8 9.8z"/></svg>
+                Abrir WhatsApp de nuevo
+              </button>
+              <button class="btn btn-outline-green" type="button" id="rideAgain">Hacer otra solicitud</button>
+            </div>
           </div>
         </div>
       </div>
@@ -3267,6 +3277,7 @@
     const rideSuccessText = $("#rideSuccessText");
     const modelSelect = $("#modelo");
     const dateInput = $("#fecha");
+    let lastTestRideWhatsAppUrl = "";
 
     function populateModelSelect() {
       const options = PRODUCTOS.map((product) => `<option value="${esc(product.id)}">${esc(product.nombre)}</option>`).join("");
@@ -3474,21 +3485,59 @@
       });
     });
 
+    function openWhatsAppUrl(url) {
+      if (!url) return;
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
     rideForm.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!validateRide()) return;
+
       const name = $("#nombre").value.trim();
-      const model = modelSelect.value ? modelSelect.options[modelSelect.selectedIndex]?.text : "el modelo que elijas";
+      const phone = $("#telefono").value.trim();
+      const model = modelSelect.value ? modelSelect.options[modelSelect.selectedIndex]?.text : "Aún no estoy seguro";
+      const dateValue = $("#fecha").value;
+      const dateLabel = dateValue
+        ? new Date(`${dateValue}T00:00:00`).toLocaleDateString("es-DO", { day: "2-digit", month: "long", year: "numeric" })
+        : "Por confirmar";
+      const branch = $("#sucursal").selectedOptions[0]?.text || "Por confirmar";
+      const message = [
+        "Hola, quiero agendar un Test Ride con Ecoriders.",
+        "",
+        `Nombre: ${name}`,
+        `Teléfono: ${phone}`,
+        `Modelo: ${model}`,
+        `Fecha preferida: ${dateLabel}`,
+        `Sucursal: ${branch}`,
+        "",
+        "Vengo desde la demo de Ecoriders."
+      ].join("\n");
+
+      const whatsappUrl = whatsappLink(message);
+      lastTestRideWhatsAppUrl = whatsappUrl;
       rideFormWrap.hidden = true;
       rideSuccess.hidden = false;
-      rideSuccessText.textContent = `Gracias, ${name}. Tu solicitud de Test Ride para ${model} quedó registrada como demostración. No se envió ningún dato real.`;
+      rideSuccessText.textContent = `Se preparó tu solicitud para ${model}. Revisa el mensaje en WhatsApp y pulsa Enviar. Si no se abrió, usa “Abrir WhatsApp de nuevo”.`;
       rideSuccess.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-      $("#rideAgain").focus({ preventScroll: true });
+      openWhatsAppUrl(whatsappUrl);
+      $("#rideWhatsApp").focus({ preventScroll: true });
+    });
+
+    $("#rideWhatsApp").addEventListener("click", () => {
+      openWhatsAppUrl(lastTestRideWhatsAppUrl);
     });
 
     $("#rideAgain").addEventListener("click", () => {
       rideForm.reset();
       modelSelect.value = "";
+      lastTestRideWhatsAppUrl = "";
       rideSuccess.hidden = true;
       rideFormWrap.hidden = false;
       clearFieldError("fieldNombre", "errorNombre");

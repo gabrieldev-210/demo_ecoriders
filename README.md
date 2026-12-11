@@ -3,14 +3,15 @@
 **Web en vivo:** https://gabrieldev-210.github.io/demo_ecoriders/
 **Repositorio:** https://github.com/gabrieldev-210/demo_ecoriders
 
-**Estado:** revisión visual completada (5 fixes aplicados). El detalle y la
-evidencia están en `SUPUESTOS.md`, secciones 7 y 7.1.
+**Estado:** revisión visual completada (5 fixes) y envío de Test Ride a WhatsApp.
+El detalle y la evidencia están en `SUPUESTOS.md`, secciones 7.1 y 7.2.
 
 Concepto funcional de rediseño para **ecoriders.com.do**. Es una demo estática,
 sin backend, pensada para presentarse en celular y escritorio.
 
 > **No es el sitio oficial.** Incluye una franja de “Concepto de rediseño” y
-> `noindex, nofollow`. No envía formularios ni almacena datos.
+> `noindex, nofollow`. No usa backend ni almacena datos; el Test Ride abre
+> WhatsApp con un mensaje prellenado para que el usuario lo revise y lo envíe.
 
 ---
 
@@ -63,7 +64,7 @@ No hay build, instalación de dependencias ni variables de entorno.
 - Comparador de hasta 3 modelos en modal.
 - Ficha de producto en modal con CTA de WhatsApp y Test Ride.
 - Calculadora de ahorro editable con resultado mensual y anual.
-- Formulario de Test Ride con validación inline y confirmación simulada.
+- Formulario de Test Ride con validación inline y envío a WhatsApp con mensaje prellenado.
 - Servicios, cómo funciona, nosotros, prueba social de ejemplo, blog y contacto.
 - Mapa ilustrativo con enlace a Google Maps.
 - Footer con newsletter y consentimiento.
@@ -132,11 +133,12 @@ Para verificar la demo:
 3. Compara 2 y 3 modelos; intenta un cuarto y verifica el aviso.
 4. Abre una ficha y solicita un Test Ride desde ella.
 5. Prueba la calculadora con valores extremos y el botón de reset.
-6. Envía el formulario vacío y luego con datos válidos.
+6. Envía el formulario vacío y luego con datos válidos; verifica que se abra
+   WhatsApp con el mensaje prellenado.
 7. Recorre la página con Tab; el foco debe ser siempre visible.
 8. Revisa la consola del navegador: no debe haber errores.
 
-Resultados de la última verificación: ver `SUPUESTOS.md` (secciones 7 y 7.1).
+Resultados de la última verificación: ver `SUPUESTOS.md` (secciones 7, 7.1 y 7.2).
 
 ---
 
